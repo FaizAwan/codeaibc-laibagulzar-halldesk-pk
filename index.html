@@ -195,7 +195,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;li
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="badge">Marriage Hall Booking System</span>
-      <h1>Pakki <em>Tareekh</em></h1>
+      <h1>HallDesk <em>PK</em></h1>
       <p class="sub">One date, one booking — pakki. Double booking is blocked automatically, biyana and baqaya stay clear, and every customer gets a clean receipt slip.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#book">Book a date</a>
@@ -230,7 +230,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;li
           <button class="nav-btn" id="nextM" aria-label="Next month">›</button>
         </div>
         <div class="legend">
-          <span><i class="dot" style="background:var(--green)"></i>Pakki booking</span>
+          <span><i class="dot" style="background:var(--green)"></i>HallDesk booking</span>
           <span><i class="dot" style="background:var(--amber)"></i>On hold</span>
           <span><i class="dot" style="background:var(--gold)"></i>Today</span>
         </div>
@@ -286,7 +286,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;li
           <div>
             <label>Booking status</label>
             <div class="seg" id="statusSeg">
-              <button type="button" data-v="Pakki" class="on">Pakki — confirmed</button>
+              <button type="button" data-v="HallDesk" class="on">HallDesk — confirmed</button>
               <button type="button" data-v="Hold">Hold — tentative</button>
             </div>
           </div>
@@ -312,13 +312,13 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;li
     <div class="sec-head">
       <div>
         <h2>All bookings</h2>
-        <p>Every pakki tareekh in one list — who paid, who still owes baqaya, and the receipt for each.</p>
+        <p>Every HallDesk PK booking in one list — who paid, who still owes baqaya, and the receipt for each.</p>
       </div>
       <div class="tools">
         <input id="search" placeholder="Search name or hall…" aria-label="Search bookings">
         <select id="filter" aria-label="Filter bookings">
           <option value="all">All bookings</option>
-          <option value="Pakki">Pakki only</option>
+          <option value="HallDesk">HallDesk only</option>
           <option value="Hold">On hold</option>
           <option value="due">Baqaya pending</option>
           <option value="paid">Fully paid</option>
@@ -372,18 +372,18 @@ footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;li
 <script>
 var HALLS=["Grand Hall","Crystal Hall","Grand Lawn"];
 var bookings=[
- {id:"PT-1046",name:"Zainab Ali",phone:"0300-0000000",hall:"Grand Hall",event:"Barat",date:"2026-12-31",shift:"Night",guests:800,total:550000,paid:200000,status:"Pakki"},
- {id:"PT-1041",name:"Ahmed Raza",phone:"0321-0000000",hall:"Grand Hall",event:"Barat",date:"2027-01-09",shift:"Night",guests:650,total:450000,paid:150000,status:"Pakki"},
- {id:"PT-1042",name:"Fatima Noor",phone:"0333-0000000",hall:"Crystal Hall",event:"Walima",date:"2027-01-09",shift:"Night",guests:400,total:320000,paid:100000,status:"Pakki"},
+ {id:"PT-1046",name:"Zainab Ali",phone:"0300-0000000",hall:"Grand Hall",event:"Barat",date:"2026-12-31",shift:"Night",guests:800,total:550000,paid:200000,status:"HallDesk"},
+ {id:"PT-1041",name:"Ahmed Raza",phone:"0321-0000000",hall:"Grand Hall",event:"Barat",date:"2027-01-09",shift:"Night",guests:650,total:450000,paid:150000,status:"HallDesk"},
+ {id:"PT-1042",name:"Fatima Noor",phone:"0333-0000000",hall:"Crystal Hall",event:"Walima",date:"2027-01-09",shift:"Night",guests:400,total:320000,paid:100000,status:"HallDesk"},
  {id:"PT-1043",name:"Bilal Hussain",phone:"0345-0000000",hall:"Grand Lawn",event:"Mehndi",date:"2027-01-16",shift:"Night",guests:500,total:280000,paid:50000,status:"Hold"},
- {id:"PT-1044",name:"Ayesha Khan",phone:"0301-0000000",hall:"Grand Hall",event:"Walima",date:"2027-01-23",shift:"Night",guests:700,total:500000,paid:500000,status:"Pakki"},
- {id:"PT-1045",name:"Usman Tariq",phone:"0312-0000000",hall:"Crystal Hall",event:"Nikah",date:"2027-01-30",shift:"Day",guests:250,total:180000,paid:60000,status:"Pakki"},
- {id:"PT-1047",name:"Hassan Sheikh",phone:"0322-0000000",hall:"Grand Lawn",event:"Barat",date:"2027-02-06",shift:"Night",guests:600,total:380000,paid:120000,status:"Pakki"}
+ {id:"PT-1044",name:"Ayesha Khan",phone:"0301-0000000",hall:"Grand Hall",event:"Walima",date:"2027-01-23",shift:"Night",guests:700,total:500000,paid:500000,status:"HallDesk"},
+ {id:"PT-1045",name:"Usman Tariq",phone:"0312-0000000",hall:"Crystal Hall",event:"Nikah",date:"2027-01-30",shift:"Day",guests:250,total:180000,paid:60000,status:"HallDesk"},
+ {id:"PT-1047",name:"Hassan Sheikh",phone:"0322-0000000",hall:"Grand Lawn",event:"Barat",date:"2027-02-06",shift:"Night",guests:600,total:380000,paid:120000,status:"HallDesk"}
 ];
 var nextId=1048;
 var viewY=2027, viewM=0; /* January 2027 */
 var selDate="2027-01-09";
-var shift="Night", status="Pakki", receiptId=null;
+var shift="Night", status="HallDesk", receiptId=null;
 
 function $(id){return document.getElementById(id)}
 function rs(n){return "Rs "+Number(n||0).toLocaleString("en-IN")}
@@ -399,12 +399,12 @@ function conflict(hall,date,sh,ignoreId){
 
 /* ---- stats + next booking ---- */
 function renderStats(){
-  var pakki=bookings.filter(function(b){return b.status==="Pakki"});
+  var pakki=bookings.filter(function(b){return b.status==="HallDesk"});
   var collected=bookings.reduce(function(s,b){return s+b.paid},0);
   var due=bookings.reduce(function(s,b){return s+(b.total-b.paid)},0);
   var holds=bookings.filter(function(b){return b.status==="Hold"}).length;
   $("stats").innerHTML=
-    stat("Pakki bookings",pakki.length,"confirmed dates locked")+
+    stat("HallDesk bookings",pakki.length,"confirmed dates locked")+
     stat("Biyana collected",rs(collected),"received so far")+
     stat("Baqaya pending",rs(due),"still to collect")+
     stat("On hold",holds,holds===1?"tentative date":"tentative dates");
@@ -529,7 +529,7 @@ $("form").addEventListener("submit",function(e){
     event:$("event").value,date:date,shift:shift,guests:Number($("guests").value)||0,
     total:total,paid:paid,status:status};
   bookings.push(nb);
-  showAlert("ok","<b>"+(status==="Pakki"?"Pakki tareekh locked":"Date held")+" — "+nb.id+".</b> "+
+  showAlert("ok","<b>"+(status==="HallDesk"?"HallDesk tareekh locked":"Date held")+" — "+nb.id+".</b> "+
     esc(hall)+", "+fmtDate(date)+" ("+shift+"). Baqaya: <b>"+rs(total-paid)+"</b>.");
   $("name").value="";$("phone").value="";
   renderAll(); openReceipt(nb.id);
@@ -542,7 +542,7 @@ function renderList(){
   var rows=bookings.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})
     .filter(function(b){
       if(q && (b.name+" "+b.hall+" "+b.event+" "+b.id).toLowerCase().indexOf(q)<0) return false;
-      if(f==="Pakki"&&b.status!=="Pakki")return false;
+      if(f==="HallDesk"&&b.status!=="HallDesk")return false;
       if(f==="Hold"&&b.status!=="Hold")return false;
       if(f==="due"&&b.total-b.paid<=0)return false;
       if(f==="paid"&&b.total-b.paid>0)return false;
@@ -595,7 +595,7 @@ function openReceipt(id){
     row("Customer",esc(b.name))+row("Mobile",esc(b.phone))+
     row("Event",esc(b.event)+" · "+b.guests+" guests")+
     row("Hall",esc(b.hall))+row("Date",fmtDate(b.date))+
-    row("Shift",b.shift)+row("Status",b.status==="Pakki"?"Pakki — confirmed":"On hold")+
+    row("Shift",b.shift)+row("Status",b.status==="HallDesk"?"HallDesk — confirmed":"On hold")+
     row("Total rent",rs(b.total))+row("Biyana received",rs(b.paid))+
     "<tr class='total'><td>Baqaya due</td><td>"+rs(b.total-b.paid)+"</td></tr></table>"+
     "<p style='text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 0'>Please bring this slip on the event day. Baqaya is payable before the event starts.</p>";
@@ -607,7 +607,7 @@ $("closeBtn").addEventListener("click",function(){$("modal").classList.remove("s
 $("modal").addEventListener("click",function(e){if(e.target===$("modal"))$("modal").classList.remove("show")});
 $("copyBtn").addEventListener("click",function(){
   var b=bookings.find(function(x){return x.id===receiptId}); if(!b)return;
-  var text="*HallDesk PK — Royal Palm Marriage Hall*\nBooking "+b.id+" ("+(b.status==="Pakki"?"Pakki confirmed":"On hold")+")\n"+
+  var text="*HallDesk PK — Royal Palm Marriage Hall*\nBooking "+b.id+" ("+(b.status==="HallDesk"?"HallDesk confirmed":"On hold")+")\n"+
     "Name: "+b.name+"\nEvent: "+b.event+" · "+b.guests+" guests\nHall: "+b.hall+
     "\nDate: "+fmtDate(b.date)+" ("+b.shift+" shift)\nTotal rent: "+rs(b.total)+
     "\nBiyana received: "+rs(b.paid)+"\n*Baqaya due: "+rs(b.total-b.paid)+"*\nPlease bring this slip on the event day.";
@@ -622,7 +622,7 @@ $("payBtn").addEventListener("click",function(){
   if(amt<=0){toast("Enter the payment amount first");return}
   if(b.paid+amt>b.total){toast("That is more than the baqaya ("+rs(b.total-b.paid)+")");return}
   b.paid+=amt;
-  if(b.status==="Hold") b.status="Pakki";
+  if(b.status==="Hold") b.status="HallDesk";
   renderAll();openReceipt(b.id);
   toast(rs(amt)+" recorded — baqaya now "+rs(b.total-b.paid));
 });
